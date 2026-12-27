@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi carta para ti ♡</title>
+
+<style>
+:root {
+    --azul: #A9D2F5;
+    --azul-oscuro: #42618E;
+    --amarillo: #FFE69A;
+    --crema: #FFFAF0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 30px 16px;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    color: var(--azul-oscuro);
+    background: linear-gradient(
+        135deg,
+        #FFF8E7,
+        #E8F4FF,
+        #FFF3C9
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+}
+
+/* Estrellitas decorativas */
+
+.star {
+    position: fixed;
+    color: #F4C95F;
+    font-size: 25px;
+    animation: flotar 5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.star:nth-child(1) {
+    top: 10%;
+    left: 10%;
+}
+
+.star:nth-child(2) {
+    top: 20%;
+    right: 10%;
+    color: #78AEE5;
+}
+
+.star:nth-child(3) {
+    bottom: 15%;
+    left: 15%;
+}
+
+.star:nth-child(4) {
+    bottom: 10%;
+    right: 12%;
+    color: #78AEE5;
+}
+
+@keyframes flotar {
+    50% {
+        transform: translateY(-18px) rotate(15deg);
+    }
+}
+
+/* Distribución */
+
+.contenedor {
+    width: min(100%, 950px);
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 22px;
+    align-items: center;
+}
+
+/* Carta */
+
+.carta {
+    background: var(--crema);
+    border: 3px solid var(--azul);
+    border-radius: 28px;
+    padding: 35px;
+    box-shadow:
+        0 12px 0 #D4E7F7,
+        0 20px 35px #829AB533;
+    position: relative;
+    animation: aparecer 1.5s ease;
+}
+
+.carta::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 2px dashed #F4D477;
+    border-radius: 18px;
+    pointer-events: none;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 35px;
+    margin: 10px 0 20px;
+}
+
+.corazon {
+    text-align: center;
+    font-size: 40px;
+    color: #F2C94C;
+    animation: latir 1.5s infinite;
+}
+
+@keyframes latir {
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* Texto */
+
+.mensaje {
+    font-size: 18px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.resaltado {
+    background: var(--amarillo);
+    border-radius: 30px;
+    padding: 8px 15px;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.firma {
+    text-align: right;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    margin-top: 20px;
+}
+
+/* Decoraciones laterales */
+
+.lateral {
+    display: grid;
+    gap: 18px;
+}
+
+.osito {
+    font-size: 90px;
+    text-align: center;
+    animation: saltar 3s infinite ease-in-out;
+}
+
+@keyframes saltar {
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.burbuja,
+.musica {
+    background: #FFFAF0;
+    border: 2px solid var(--azul);
+    border-radius: 22px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 7px 0 #D4E7F7;
+}
+
+.burbuja {
+    font-size: 20px;
+}
+
+/* Botones */
+
+button {
+    border: 2px solid #8BB9E8;
+    background: var(--amarillo);
+    color: var(--azul-oscuro);
+    border-radius: 30px;
+    padding: 13px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 5px 0 #B8D5EF;
+}
+
+.disco {
+    font-size: 48px;
+    display: inline-block;
+    animation: girar 8s linear infinite;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.pequeno {
+    font-size: 13px;
+    opacity: 0.7;
+    margin-top: 10px;
+}
+
+/* Corazones flotantes */
+
+.corazon-flotante {
+    position: fixed;
+    bottom: -30px;
+    animation: subir 4s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes subir {
+    to {
+        transform: translateY(-110vh) rotate(25deg);
+        opacity: 0;
+    }
+}
+
+/* Adaptación a celulares */
+
+@media (max-width: 700px) {
+    .contenedor {
+        grid-template-columns: 1fr;
+    }
+
+    .lateral {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .osito {
+        font-size: 65px;
+    }
+}
+
+@media (max-width: 430px) {
+    .lateral {
+        grid-template-columns: 1fr;
+    }
+
+    .carta {
+        padding: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="star">✦</div>
+<div class="star">♡</div>
+<div class="star">★</div>
+<div class="star">✧</div>
+
+<main class="contenedor">
+
+    <!-- CARTA DE AMOR -->
+
+    <section class="carta">
+
+        <div class="corazon">♡</div>
+
+        <h1>Para mi amor ♡</h1>
+
+        <div class="mensaje">
+
+            Solo quería decirte que te amo mucho muy muchisimo...
+
+            Contigo todo es mas bonito, mas tranquilo y
+            no hay momento mas hermoso y que ame mas que cuando 
+            estoy a tu lado, contigo lo quiero todo Isai desde lo
+            mas chiquitito hasta lo mas grandote.
+
+            Gracias por estar cuando te necesito, por tu cariño,
+            por tus abrazos, por tus besos y todo lo que me encanta de ti.
+            Eres el inicio de mi sueño haciendose realidad, te amo mi cielo,
+            nunca dudes de eso, gracias por amarme y tenerme paciencia, primero Dios
+            lo de nosotros no quedara en un simple amor adolescente, sino en un gran amor y familia. ♡
+
+            <div class="resaltado">
+                Te amo, hoy y siempre. ♡
+            </div>
+
+        </div>
+
+        <div class="firma">
+            — Tu niña ♡
+        </div>
+
+    </section>
+
+    <!-- DECORACIONES -->
+
+    <aside class="lateral">
+
+        <div class="osito">
+            🦦💗
+        </div>
+
+        <div class="burbuja">
+            Te amo muchotes mi chicuelo ♡
+
+            <br>
+
+            <small>
+                Mi lugar favorito son tus brazos sabes?.
+            </small>
+        </div>
+
+        <div class="musica">
+    <p>♡Cada que la escucho, pienso en ti ♡</p>
+    
+<iframe width="560" height="315" src="https://www.youtube.com/embed/PbD5tyvPycw?si=unc_rij40SQudo6f" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>s
+    </div>
+
+        <!-- BOTÓN DE CORAZONES -->
+
+        <div style="text-align:center">
+
+            <button id="corazones">
+               Siempre a tu lado ♡
+            </button>
+
+        </div>
+
+    </aside>
+
+</main>
+
+<script>
+
+// LLUVIA DE CORAZONES
+
+document.getElementById("corazones")
+.addEventListener("click", function() {
+
+    for (let i = 0; i < 25; i++) {
+
+        let corazon = document.createElement("span");
+
+        corazon.className = "corazon-flotante";
+
+        corazon.textContent = [
+            "♡",
+            "♥",
+            "✦",
+            "🦦",
+            "💗"
+        ][Math.floor(Math.random() * 5)];
+
+        corazon.style.left =
+            Math.random() * 100 + "vw";
+
+        corazon.style.fontSize =
+            (18 + Math.random() * 25) + "px";
+
+        corazon.style.color =
+            Math.random() > 0.5
+            ? "#77AEE6"
+            : "#F0C64D";
+
+        corazon.style.animationDuration =
+            (3 + Math.random() * 2) + "s";
+
+        document.body.appendChild(corazon);
+
+        setTimeout(() => {
+            corazon.remove();
+        }, 5000);
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
